@@ -46,7 +46,7 @@ const createPath = <T = any>(node: RadixTree<T>, key: string): RadixTree<T> => {
   const keyLength = key.length;
 
   // oxlint-disable-next-line no-labels, typescript/strict-boolean-expressions
-  outer: for (let pos = 0; node && pos < keyLength; ) {
+  outer: for (let pos = 0; node && pos < keyLength;) {
     // Check whether this key is a candidate: the first characters must match.
     for (const childKey of node.keys()) {
       if (childKey !== LEAF && key[pos] === childKey[0]) {

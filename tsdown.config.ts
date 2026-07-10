@@ -6,7 +6,9 @@ export default process.env.BENCHMARK
       outDir: "./benchmarks/dist",
       target: "node22",
       format: "cjs",
-      external: ["benchmark", "divinaCommedia"],
+      deps: {
+        neverBundle: ["benchmark", "divinaCommedia"],
+      },
       platform: "neutral",
       fixedExtension: false,
       minify: true,

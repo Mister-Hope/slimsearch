@@ -1,4 +1,3 @@
-import type { DocumentTermFrequencies } from "./results.js";
 import { SearchableMap } from "./SearchableMap/index.js";
 import type { FieldTermData } from "./SearchIndex.js";
 import { SearchIndex } from "./SearchIndex.js";
@@ -134,12 +133,8 @@ export const loadIndex = <ID, Document, Index extends AnyObject = EmptyObject>(
   for (const [term, data] of index) {
     const dataMap = new Map() as FieldTermData;
 
-    for (const fieldId of Object.keys(data)) {
-      dataMap.set(
-        Math.trunc(Number(fieldId)),
-        objectToNumericMap(data[fieldId]) as DocumentTermFrequencies,
-      );
-    }
+    for (const fieldId of Object.keys(data))
+      dataMap.set(Math.trunc(Number(fieldId)), objectToNumericMap(data[fieldId]));
 
     searchIndex._index.set(term, dataMap);
   }
@@ -185,7 +180,7 @@ export const loadIndexAsync = async <ID, Document, Index extends AnyObject = Emp
       dataMap.set(
         Math.trunc(Number(fieldId)),
         // oxlint-disable-next-line no-await-in-loop
-        (await objectToNumericMapAsync(data[fieldId])) as DocumentTermFrequencies,
+        await objectToNumericMapAsync(data[fieldId]),
       );
     }
 
