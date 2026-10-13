@@ -68,6 +68,7 @@ const recurse = <Value = any>(
           const del = matrix[prevRowOffset + colIndex + 1] + 1;
           const ins = matrix[thisRowOffset + colIndex] + 1;
 
+          // oxlint-disable-next-line no-multi-assign
           const dist = (matrix[thisRowOffset + colIndex + 1] = Math.min(rpl, del, ins));
 
           if (dist < minDistance) minDistance = dist;

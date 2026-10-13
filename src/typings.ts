@@ -2,6 +2,7 @@ import type { WILDCARD } from "./symbols.js";
 
 // oxlint-disable-next-line typescript/no-explicit-any
 export type AnyObject = Record<string, any>;
+// oxlint-disable-next-line typescript/no-generated-empty-object-type
 export type EmptyObject = Record<never, never>;
 
 export type LowercaseCombinationOperator = "or" | "and" | "and_not";
@@ -273,7 +274,7 @@ export interface SearchIndexOptions<
    * })
    * ```
    */
-  // oxlint-disable-next-line typescript/explicit-module-boundary-types, typescript/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   stringifyField?: (fieldValue: any, fieldName: string) => string;
 
   /**

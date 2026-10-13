@@ -208,8 +208,7 @@ const executeQuerySpec = <ID, Document, Index extends AnyObject = EmptyObject>(
     bm25params,
   );
 
-  let prefixMatches;
-  let fuzzyMatches;
+  let fuzzyMatches, prefixMatches;
 
   if (query.prefix) prefixMatches = searchIndex._index.atPrefix(query.term);
 

@@ -17,6 +17,7 @@ describe(discard, () => {
     id: number;
     text: string;
   }
+
   it("prevents a document from appearing in search results", () => {
     const index = createIndex<number, Document>({ fields: ["text"] });
     const documents = [
