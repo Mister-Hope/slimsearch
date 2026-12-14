@@ -234,6 +234,7 @@ describe(search, () => {
     ];
 
     addAll(testIndex, testDocuments);
+
     expect(testIndex.documentCount).toStrictEqual(testDocuments.length);
 
     const exact = search(testIndex, "gente");
@@ -622,6 +623,7 @@ describe(search, () => {
       const query = "some search query";
 
       search(testIndex2, query);
+
       expect(tokenize).toHaveBeenCalledWith(query);
     });
 

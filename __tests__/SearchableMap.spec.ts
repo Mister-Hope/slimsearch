@@ -51,6 +51,7 @@ describe(SearchableMap, () => {
       const map = SearchableMap.from(keyValues);
 
       map.clear();
+
       expect([...map.entries()]).toStrictEqual([]);
     });
   });
@@ -60,6 +61,7 @@ describe(SearchableMap, () => {
       const map = SearchableMap.from(keyValues);
 
       map.delete("border");
+
       expect(map.has("border")).toBe(false);
       expect(map.has("summer")).toBe(true);
       expect(map.has("borderline")).toBe(true);
@@ -71,6 +73,7 @@ describe(SearchableMap, () => {
       const sizeBefore = map.size;
 
       map.delete("summertime");
+
       expect(map.size).toStrictEqual(sizeBefore - 1);
     });
 
@@ -127,6 +130,7 @@ describe(SearchableMap, () => {
       map.forEach((key, index) => {
         fn(key, index);
       });
+
       expect(entries).toStrictEqual([...map.entries()]);
     });
   });
@@ -152,9 +156,11 @@ describe(SearchableMap, () => {
       const map = new SearchableMap();
 
       map.set("something", 42);
+
       expect(map.has("something")).toBe(true);
 
       map.set("something else", null);
+
       expect(map.has("something else")).toBe(true);
     });
 
@@ -196,6 +202,7 @@ describe(SearchableMap, () => {
       const value = 42;
 
       map.set(key, value);
+
       expect(map.get(key)).toBe(value);
     });
 
@@ -205,6 +212,7 @@ describe(SearchableMap, () => {
       const value = 42;
 
       map.set(key, value);
+
       expect(map.get(key)).toBe(value);
     });
 
@@ -221,11 +229,17 @@ describe(SearchableMap, () => {
       const map = SearchableMap.from(keyValues);
 
       expect(map.size).toStrictEqual(keyValues.length);
+
       map.set("foo", 42);
+
       expect(map.size).toStrictEqual(keyValues.length + 1);
+
       map.delete("border");
+
       expect(map.size).toStrictEqual(keyValues.length);
+
       map.clear();
+
       expect(map.size).toBe(0);
     });
   });
@@ -237,9 +251,12 @@ describe(SearchableMap, () => {
       const fn = vi.fn<(x: number) => number>((x) => (x || 0) + 1);
 
       map.update(key, fn);
+
       expect(fn).toHaveBeenCalledExactlyOnceWith(undefined);
       expect(map.get(key)).toBe(1);
+
       map.update(key, fn);
+
       expect(map.get(key)).toBe(2);
     });
 
@@ -410,6 +427,7 @@ describe(SearchableMap, () => {
           terms.forEach((term, i) => {
             map.set(term, i);
             standardMap.set(term, i);
+
             expect(map.has(term)).toBe(true);
             expect(standardMap.get(term)).toStrictEqual(i);
           });
@@ -432,6 +450,7 @@ describe(SearchableMap, () => {
 
           terms.forEach((term) => {
             map.delete(term);
+
             expect(map.has(term)).toBe(false);
             expect(map.get(term)).toBeUndefined();
           });

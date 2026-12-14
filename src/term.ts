@@ -10,10 +10,10 @@ import { warnDocumentChanged } from "./warning.js";
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param searchIndex The search index
- * @param fieldId The field ID
- * @param documentId The document short ID
- * @param term The term to be added
+ * @param searchIndex - The search index
+ * @param fieldId - The field ID
+ * @param documentId - The document short ID
+ * @param term - The term to be added
  */
 export const addTerm = <ID, Document, Index extends AnyObject = EmptyObject>(
   searchIndex: SearchIndex<ID, Document, Index>,
@@ -42,10 +42,10 @@ export const addTerm = <ID, Document, Index extends AnyObject = EmptyObject>(
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param searchIndex The search index
- * @param fieldId The field ID
- * @param documentId The document short ID
- * @param term The term to be removed
+ * @param searchIndex - The search index
+ * @param fieldId - The field ID
+ * @param documentId - The document short ID
+ * @param term - The term to be removed
  */
 export const removeTerm = <ID, Document, Index extends AnyObject = EmptyObject>(
   searchIndex: SearchIndex<ID, Document, Index>,

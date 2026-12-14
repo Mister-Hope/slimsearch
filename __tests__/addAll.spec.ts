@@ -15,6 +15,7 @@ describe(addAll, () => {
     ];
 
     addAll(index, documents);
+
     expect(index.documentCount).toStrictEqual(documents.length);
   });
 });

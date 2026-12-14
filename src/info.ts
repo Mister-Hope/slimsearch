@@ -7,8 +7,8 @@ import type { AnyObject, EmptyObject } from "./typings.js";
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param searchIndex The search index
- * @param id The document ID
+ * @param searchIndex - The search index
+ * @param id - The document ID
  * @returns `true` if a document with the given ID is present in the index and available for search,
  *   `false` otherwise
  */
@@ -24,8 +24,8 @@ export const has = <ID, Document, Index extends AnyObject = EmptyObject>(
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param searchIndex The search index
- * @param id The document ID
+ * @param searchIndex - The search index
+ * @param id - The document ID
  * @returns The stored document index
  */
 export const getStoredFields = <ID, Document, Index extends AnyObject = EmptyObject>(

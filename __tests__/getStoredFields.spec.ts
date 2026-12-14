@@ -39,6 +39,7 @@ describe(getStoredFields, () => {
     expect(getStoredFields(index, 3)).toBeUndefined();
 
     discard(index, 1);
+
     expect(getStoredFields(index, 1)).toBeUndefined();
   });
 });

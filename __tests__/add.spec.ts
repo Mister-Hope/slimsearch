@@ -14,6 +14,7 @@ describe(add, () => {
     });
 
     add(index, { id: 1, text: "Nel mezzo del cammin di nostra vita" });
+
     expect(index.documentCount).toBe(1);
   });
 
@@ -21,6 +22,7 @@ describe(add, () => {
     const index = createIndex<number, Index>({ fields: ["title", "text"] });
 
     add(index, { id: 1, text: "Nel mezzo del cammin di nostra vita" });
+
     expect(index.documentCount).toBe(1);
   });
 
@@ -203,6 +205,7 @@ describe(add, () => {
     };
 
     add(index, document);
+
     expect(extractField).toHaveBeenCalledWith(document, "title");
     expect(extractField).toHaveBeenCalledWith(document, "pubDate");
     expect(extractField).toHaveBeenCalledWith(document, "author.name");
@@ -231,6 +234,7 @@ describe(add, () => {
     };
 
     add(index, document);
+
     expect(tokenize).toHaveBeenCalledWith(document.text, "text");
     expect(tokenize).toHaveBeenCalledWith(document.title, "title");
   });
@@ -287,6 +291,7 @@ describe(add, () => {
     index._storedFields.set(0, {});
 
     add(index, { id: 1, text: "hello world" });
+
     expect(index._storedFields.get(0)).toHaveProperty("text", "hello world");
   });
 });

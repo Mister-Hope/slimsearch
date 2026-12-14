@@ -100,6 +100,7 @@ describe(autoSuggest, () => {
     results = autoSuggest(index, "que", {
       filter: ({ category }) => category === "poetry",
     });
+
     expect(results[0].suggestion).toBe("quella");
     expect(results).toHaveLength(1);
   });

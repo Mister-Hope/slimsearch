@@ -13,7 +13,7 @@ const getMsg = (method: string): string =>
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param options Configuration options
+ * @param options - Configuration options
  * @returns A instance of SearchIndex with given options
  *
  *   ### Examples:
@@ -112,8 +112,8 @@ const instantiateIndex = <ID, Document, Index extends AnyObject = EmptyObject>(
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param indexObject Index object
- * @param options Configuration options, same as the constructor
+ * @param indexObject - Index object
+ * @param options - Configuration options, same as the constructor
  * @returns An instance of SearchIndex deserialized from the given JS object.
  */
 export const loadIndex = <ID, Document, Index extends AnyObject = EmptyObject>(
@@ -153,8 +153,8 @@ export const loadIndex = <ID, Document, Index extends AnyObject = EmptyObject>(
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param indexObject Index object
- * @param options Configuration options, same as the constructor
+ * @param indexObject - Index object
+ * @param options - Configuration options, same as the constructor
  * @returns A Promise that will resolve to an instance of MiniSearch deserialized from the given
  *   JSON.
  */
@@ -214,8 +214,8 @@ export const loadIndexAsync = async <ID, Document, Index extends AnyObject = Emp
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param json JSON-serialized index
- * @param options Configuration options, same as the constructor
+ * @param json - JSON-serialized index
+ * @param options - Configuration options, same as the constructor
  * @returns An instance of SearchIndex deserialized from the given JSON.
  */
 export const loadJSONIndex = <ID, Document, Index extends AnyObject = EmptyObject>(
@@ -239,8 +239,8 @@ export const loadJSONIndex = <ID, Document, Index extends AnyObject = EmptyObjec
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param json JSON-serialized index
- * @param options Configuration options, same as the constructor
+ * @param json - JSON-serialized index
+ * @param options - Configuration options, same as the constructor
  * @returns A Promise that will resolve to an instance of MiniSearch deserialized from the given
  *   JSON.
  */

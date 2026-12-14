@@ -140,8 +140,8 @@ export const maybeAutoVacuum = <ID, Document, Index extends AnyObject = EmptyObj
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param searchIndex Search Index
- * @param options Configuration options for the batch size and delay. See {@link VacuumOptions}.
+ * @param searchIndex - Search Index
+ * @param options - Configuration options for the batch size and delay. See {@link VacuumOptions}.
  * @returns A promise that resolves when vacuuming is completed.
  */
 export const vacuum = <ID, Document, Index extends AnyObject = EmptyObject>(

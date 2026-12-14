@@ -33,6 +33,7 @@ e forse del mio dir poco ti cale`,
     const index = createIndex<number, Document>({ fields: ["text"] });
 
     addAll(index, documents);
+
     expect(search(index, "perché").length).toBeGreaterThan(0);
     expect(search(index, "perch")).toHaveLength(0);
     expect(search(index, "luna").length).toBeGreaterThan(0);

@@ -160,9 +160,9 @@ import { byScore } from "./utils.js";
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param searchIndex Search Index
- * @param query Search query
- * @param searchOptions Search options. Each option, if not given, defaults to the corresponding
+ * @param searchIndex - Search Index
+ * @param query - Search query
+ * @param searchOptions - Search options. Each option, if not given, defaults to the corresponding
  *   value of `searchOptions` given to the constructor, or to the library default.
  * @returns A sorted array of search results.
  */

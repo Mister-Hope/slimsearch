@@ -313,7 +313,6 @@ export const executeQuery = <ID, Document, Index extends AnyObject = EmptyObject
     .flatMap((term: string) => searchProcessTerm(term))
     .filter(Boolean) as string[];
   // @ts-expect-error: type is not the same
-  // oxlint-disable-next-line unicorn/no-array-callback-reference
   const queries: QuerySpec[] = terms.map(termToQuerySpec(options));
   const results = queries.map((querySpec) =>
     // @ts-expect-error: type is not the same
