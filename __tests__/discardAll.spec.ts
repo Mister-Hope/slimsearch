@@ -46,9 +46,11 @@ describe(discardAll, () => {
 
     addAll(index, documents);
     discardAll(index, [1, 2]);
+
     expect(index.isVacuuming).toBe(false);
 
     discardAll(index, [3, 4, 5, 6, 7, 8, 9, 10]);
+
     expect(index.isVacuuming).toBe(true);
     expect(index._enqueuedVacuum).toBeNull();
   });
@@ -76,6 +78,7 @@ describe(discardAll, () => {
     expect(index.isVacuuming).toBe(false);
 
     discardAll(index, [1]);
+
     expect(index.isVacuuming).toBe(true);
   });
 });

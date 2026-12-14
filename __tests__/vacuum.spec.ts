@@ -101,6 +101,7 @@ describe(vacuum, () => {
 
     addAll(index, documents);
     await vacuum(index, { batchSize: index.termCount + 1 });
+
     expect(index.isVacuuming).toBe(false);
   });
 });

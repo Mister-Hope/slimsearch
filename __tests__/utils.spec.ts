@@ -18,7 +18,9 @@ describe(wait, () => {
 
     vi.runAllTimers();
     await promise;
+
     expect(resolved).toBe(true);
+
     vi.useRealTimers();
   });
 });
@@ -28,6 +30,7 @@ describe(assignUniqueTerm, () => {
     const target: string[] = ["foo"];
 
     assignUniqueTerm(target, "bar");
+
     expect(target).toStrictEqual(["foo", "bar"]);
   });
 
@@ -35,6 +38,7 @@ describe(assignUniqueTerm, () => {
     const target = ["foo", "bar"];
 
     assignUniqueTerm(target, "foo");
+
     expect(target).toStrictEqual(["foo", "bar"]);
   });
 });
@@ -44,6 +48,7 @@ describe(assignUniqueTerms, () => {
     const target: string[] = ["foo"];
 
     assignUniqueTerms(target, ["bar", "baz"]);
+
     expect(target).toStrictEqual(["foo", "bar", "baz"]);
   });
 
@@ -51,6 +56,7 @@ describe(assignUniqueTerms, () => {
     const target = ["foo", "bar"];
 
     assignUniqueTerms(target, ["bar", "baz"]);
+
     expect(target).toStrictEqual(["foo", "bar", "baz"]);
   });
 });
@@ -118,6 +124,7 @@ describe(objectToNumericMapAsync, () => {
     const map = await objectToNumericMapAsync(largeObj);
 
     expect(map.size).toBe(1001);
+
     for (let i = 0; i < 1001; i++) expect(map.get(i)).toBe(i);
   });
 });

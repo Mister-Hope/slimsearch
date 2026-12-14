@@ -57,8 +57,8 @@ const removeFieldLength = <ID, Document, Index extends AnyObject = EmptyObject>(
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param searchIndex The search index
- * @param id The ID of the document to be discarded
+ * @param searchIndex - The search index
+ * @param id - The ID of the document to be discarded
  */
 export const discard = <ID, Document, Index extends AnyObject = EmptyObject>(
   searchIndex: SearchIndex<ID, Document, Index>,
@@ -99,8 +99,8 @@ export const discard = <ID, Document, Index extends AnyObject = EmptyObject>(
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param searchIndex The search index
- * @param ids The IDs of the document to be discarded
+ * @param searchIndex - The search index
+ * @param ids - The IDs of the document to be discarded
  */
 export const discardAll = <ID, Document, Index extends AnyObject = EmptyObject>(
   searchIndex: SearchIndex<ID, Document, Index>,
@@ -133,8 +133,8 @@ export const discardAll = <ID, Document, Index extends AnyObject = EmptyObject>(
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param searchIndex The search index
- * @param document The document to be removed
+ * @param searchIndex - The search index
+ * @param document - The document to be removed
  */
 export const remove = <ID, Document, Index extends AnyObject = EmptyObject>(
   searchIndex: SearchIndex<ID, Document, Index>,
@@ -191,8 +191,8 @@ export const remove = <ID, Document, Index extends AnyObject = EmptyObject>(
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param searchIndex The search index
- * @param documents The documents to be removed. If this argument is omitted, all documents are
+ * @param searchIndex - The search index
+ * @param documents - The documents to be removed. If this argument is omitted, all documents are
  *   removed. Note that, for removing all documents, it is more efficient to call this method with
  *   no arguments than to pass all documents.
  */

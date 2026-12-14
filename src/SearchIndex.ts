@@ -139,7 +139,7 @@ export class SearchIndex<ID = any, Document = any, Index extends AnyObject = Emp
   /** @ignore */
   _enqueuedVacuumConditions: VacuumConditions | undefined;
 
-  /** @param options The options for the search index */
+  /** @param options - The options for the search index */
   constructor(options: SearchIndexOptions<ID, Document, Index>) {
     // oxlint-disable-next-line typescript/strict-boolean-expressions
     if (!options?.fields) throw new Error('SlimSearch: option "fields" must be provided');

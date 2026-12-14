@@ -199,7 +199,7 @@ export class SearchableMap<Value = any> {
    * univer.get("university"); // => 3
    * ```
    *
-   * @param prefix The prefix
+   * @param prefix - The prefix
    * @returns A {@link SearchableMap} representing a mutable view of the original Map at the given
    *   prefix
    */
@@ -233,7 +233,7 @@ export class SearchableMap<Value = any> {
   }
 
   /**
-   * @param key Key to delete
+   * @param key - Key to delete
    * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/delete
    */
   delete(key: string): void {
@@ -251,7 +251,7 @@ export class SearchableMap<Value = any> {
   }
 
   /**
-   * @param fn Iteration function
+   * @param fn - Iteration function
    * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/forEach
    */
   forEach(fn: (key: string, value: Value, map: SearchableMap) => void): void {
@@ -281,8 +281,8 @@ export class SearchableMap<Value = any> {
    * // (change "e" to "a", delete "o")
    * ```
    *
-   * @param key The search key
-   * @param maxEditDistance The maximum edit distance (Levenshtein)
+   * @param key - The search key
+   * @param maxEditDistance - The maximum edit distance (Levenshtein)
    * @returns A Map of the matching keys to their value and edit distance
    */
   fuzzyGet(key: string, maxEditDistance: number): FuzzyResults<Value> {
@@ -290,7 +290,7 @@ export class SearchableMap<Value = any> {
   }
 
   /**
-   * @param key Key to get
+   * @param key - Key to get
    * @returns Value associated to the key, or `undefined` if the key is not
    * found.
    * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get
@@ -303,7 +303,7 @@ export class SearchableMap<Value = any> {
   }
 
   /**
-   * @param key Key
+   * @param key - Key
    * @returns True if the key is in the map, false otherwise
    * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/has
    */
@@ -322,13 +322,13 @@ export class SearchableMap<Value = any> {
   }
 
   /**
-   * @param key Key to set
-   * @param value Value to associate to the key
+   * @param key - Key to set
+   * @param value - Value to associate to the key
    * @returns The {@link SearchableMap} itself, to allow chaining
    * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set
    */
   set(key: string, value: Value): this {
-    if (typeof key !== "string") throw new Error("key must be a string");
+    if (typeof key !== "string") throw new TypeError("key must be a string");
 
     this._size = undefined;
     const node = createPath(this._tree, key);
@@ -368,12 +368,12 @@ export class SearchableMap<Value = any> {
    * If the value at the given key is or will be an object, it might not require re-assignment. In
    * that case it is better to use `fetch()`, because it is faster.
    *
-   * @param key The key to update
-   * @param fn The function used to compute the new value from the current one
+   * @param key - The key to update
+   * @param fn - The function used to compute the new value from the current one
    * @returns The {@link SearchableMap} itself, to allow chaining
    */
   update(key: string, fn: (value: Value | undefined) => Value): this {
-    if (typeof key !== "string") throw new Error("key must be a string");
+    if (typeof key !== "string") throw new TypeError("key must be a string");
 
     this._size = undefined;
     const node = createPath(this._tree, key);
@@ -394,12 +394,12 @@ export class SearchableMap<Value = any> {
    * map.set("foo", "bar");
    * ```
    *
-   * @param key The key to update
-   * @param initial A function that creates a new value if the key does not exist
+   * @param key - The key to update
+   * @param initial - A function that creates a new value if the key does not exist
    * @returns The existing or new value at the given key
    */
   fetch(key: string, initial: () => Value): Value {
-    if (typeof key !== "string") throw new Error("key must be a string");
+    if (typeof key !== "string") throw new TypeError("key must be a string");
 
     this._size = undefined;
     const node = createPath(this._tree, key);
@@ -430,7 +430,7 @@ export class SearchableMap<Value = any> {
   /**
    * Creates a {@link SearchableMap} from an `Iterable` of entries
    *
-   * @param entries Entries to be inserted in the {@link SearchableMap}
+   * @param entries - Entries to be inserted in the {@link SearchableMap}
    * @returns A new {@link SearchableMap} with the given entries
    */
   static from<T = any>(entries: Iterable<Entry<T>> | Entry<T>[]): SearchableMap<T> {
@@ -444,7 +444,7 @@ export class SearchableMap<Value = any> {
   /**
    * Creates a {@link SearchableMap} from the iterable properties of a JavaScript object
    *
-   * @param object Object of entries for the {@link SearchableMap}
+   * @param object - Object of entries for the {@link SearchableMap}
    * @returns A new {@link SearchableMap} with the given entries
    */
   static fromObject<T = any>(object: Record<string, T>): SearchableMap<T> {

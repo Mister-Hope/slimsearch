@@ -58,9 +58,9 @@ import { byScore } from "./utils.js";
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param searchIndex The search index
- * @param queryString Query string to be expanded into suggestions
- * @param options Search options. The supported options and default values are the same as for the
+ * @param searchIndex - The search index
+ * @param queryString - Query string to be expanded into suggestions
+ * @param options - Search options. The supported options and default values are the same as for the
  *   `search` method, except that by default prefix search is performed on the last term in the
  *   query, and terms are combined with `'AND'`.
  * @returns A sorted array of suggestions sorted by relevance score.

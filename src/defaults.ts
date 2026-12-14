@@ -69,7 +69,7 @@ export const defaultAutoVacuumOptions = {
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param optionName Name of the option
+ * @param optionName - Name of the option
  * @returns The default value of the given option
  */
 export const getDefaultValue = (optionName: string): unknown => {

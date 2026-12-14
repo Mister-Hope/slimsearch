@@ -36,7 +36,9 @@ describe(remove, () => {
     const warn = vi.spyOn(console, "warn");
 
     expect(index.documentCount).toBe(3);
+
     remove(index, documents[0]);
+
     expect(index.documentCount).toBe(2);
     expect(search(index, "commedia")).toHaveLength(0);
     expect(search(index, "vita").map(({ id }) => id)).toStrictEqual([3]);
@@ -64,6 +66,7 @@ describe(remove, () => {
 
   it("does not remove terms from other documents", () => {
     remove(index, documents[0]);
+
     expect(search(index, "cammin")).toHaveLength(1);
   });
 
@@ -73,6 +76,7 @@ describe(remove, () => {
     remove(index, documents[0]);
     add(index, documents[0]);
     remove(index, documents[0]);
+
     expect(warn).not.toHaveBeenCalled();
 
     warn.mockRestore();
@@ -116,6 +120,7 @@ describe(remove, () => {
     const originalIdsSize = index._documentIds.size;
 
     remove(index, documents[0]);
+
     expect(index._index.has("commedia")).toBe(false);
     expect(index._documentIds.size).toStrictEqual(originalIdsSize - 1);
     expect([...index._index.get("vita")!.keys()]).toStrictEqual([index._fieldIds.title]);
@@ -181,6 +186,7 @@ describe(remove, () => {
   it("does not reassign IDs", () => {
     remove(index, documents[0]);
     add(index, documents[0]);
+
     expect(search(index, "commedia").map((result) => result.id)).toStrictEqual([documents[0].id]);
     expect(search(index, "nova").map((result) => result.id)).toStrictEqual([
       documents[documents.length - 1].id,
@@ -200,6 +206,7 @@ describe(remove, () => {
     const document = { id: 123, title: "foo bar" };
 
     add(testIndex, document);
+
     expect(() => {
       remove(testIndex, document);
     }).not.toThrow();
@@ -219,6 +226,7 @@ describe(remove, () => {
     const document = { id: 123, title: "foobar" };
 
     add(testIndex, document);
+
     expect(() => {
       remove(testIndex, document);
     }).not.toThrow();
@@ -343,6 +351,7 @@ describe(remove, () => {
       }).not.toThrow();
 
       expect(warn).toHaveBeenCalledTimes(4);
+
       [
         ["cammin", "title"],
         ["something", "text"],

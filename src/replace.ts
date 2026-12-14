@@ -16,8 +16,8 @@ import type { AnyObject, EmptyObject } from "./typings.js";
  * @typeParam ID The id type of the documents being indexed.
  * @typeParam Document The type of the documents being indexed.
  * @typeParam Index The type of the documents being indexed.
- * @param searchIndex The search index
- * @param updatedDocument The updated document to replace the old version with
+ * @param searchIndex - The search index
+ * @param updatedDocument - The updated document to replace the old version with
  */
 export const replace = <ID, Document, Index extends AnyObject = EmptyObject>(
   searchIndex: SearchIndex<ID, Document, Index>,

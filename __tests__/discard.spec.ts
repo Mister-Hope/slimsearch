@@ -87,9 +87,11 @@ describe(discard, () => {
     expect(search(index, "new").map((doc) => doc.id)).toStrictEqual([1]);
 
     discard(index, 1);
+
     expect(search(index, "stuff").map((doc) => doc.id)).toStrictEqual([2]);
 
     add(index, { id: 1, text: "Some newer stuff" });
+
     expect(search(index, "stuff").map((doc) => doc.id)).toStrictEqual([1, 2]);
     expect(search(index, "new").map((doc) => doc.id)).toStrictEqual([]);
     expect(search(index, "newer").map((doc) => doc.id)).toStrictEqual([1]);
@@ -128,6 +130,7 @@ describe(discard, () => {
     index._dirtCount = 1000;
 
     discard(index, 1);
+
     expect(index.isVacuuming).toBe(true);
   });
 
@@ -152,9 +155,11 @@ describe(discard, () => {
     expect(index.isVacuuming).toBe(false);
 
     discard(index, 1);
+
     expect(index.isVacuuming).toBe(false);
 
     discard(index, 2);
+
     expect(index.isVacuuming).toBe(true);
   });
 
@@ -172,6 +177,7 @@ describe(discard, () => {
     index._dirtCount = 1000;
 
     discard(index, 1);
+
     expect(index.isVacuuming).toBe(false);
   });
 
@@ -189,6 +195,7 @@ describe(discard, () => {
     index._dirtCount = 1000;
 
     discard(index, 1);
+
     expect(index.isVacuuming).toBe(true);
   });
 

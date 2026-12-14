@@ -37,6 +37,7 @@ describe(removeAll, () => {
     });
 
     addAll(index, documents);
+
     expect(index.documentCount).toBe(3);
 
     removeAll(index);
@@ -46,6 +47,7 @@ describe(removeAll, () => {
 
   it("removes the given documents from the index", () => {
     addAll(index, documents);
+
     expect(index.documentCount).toBe(3);
 
     removeAll(index, [documents[0], documents[2]]);
